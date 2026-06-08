@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Singh — QA Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b0f;
+  --bg2:#0d1117;
+  --bg3:#161b22;
+  --bg4:#1c2430;
+  --green:#00e676;
+  --green-dim:#00e67633;
+  --green-glow:rgba(0,230,118,.15);
+  --red:#ff4757;
+  --amber:#ffb742;
+  --blue:#58a6ff;
+  --white:#e6edf3;
+  --muted:#7d8590;
+  --border:#30363d;
+  --font-display:'Clash Display',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --font-body:'Figtree',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none;line-height:1.6}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:screen}
+#cur-r{position:fixed;width:30px;height:30px;border:1px solid rgba(0,230,118,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+body *:hover~#cur{width:16px;height:16px}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.5}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:500;padding:0 3rem;height:60px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:rgba(8,11,15,.9);backdrop-filter:blur(16px);border-color:var(--border)}
+.logo{font-family:var(--font-mono);font-size:.9rem;font-weight:500;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo-bracket{color:var(--green);font-weight:300}
+.nav-ul{display:flex;gap:2rem;list-style:none}
+.nav-ul a{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);text-decoration:none;transition:color .2s;position:relative}
+.nav-ul a::before{content:'./';color:var(--green);opacity:0;transition:opacity .2s}
+.nav-ul a:hover{color:var(--white)}
+.nav-ul a:hover::before{opacity:1}
+.nav-btn{font-family:var(--font-mono);font-size:.75rem;font-weight:500;color:#000;background:var(--green);padding:.4rem 1rem;border-radius:5px;text-decoration:none;transition:all .2s;letter-spacing:.02em}
+.nav-btn:hover{box-shadow:0 0 20px rgba(0,230,118,.4);transform:translateY(-1px)}
+
+/* HERO */
+.hero-wrap{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:7rem 3rem 4rem;max-width:1300px;margin:0 auto;position:relative;z-index:2}
+.hero-pre{font-family:var(--font-mono);font-size:.78rem;color:var(--green);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.hero-pre-line{height:1px;width:28px;background:var(--green)}
+h1{font-family:var(--font-display);font-size:clamp(3rem,6vw,5rem);font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:1.5rem}
+h1 .t1{display:block;color:var(--white)}
+h1 .t2{display:block;color:var(--green)}
+h1 .t3{display:block;font-size:.45em;font-weight:400;color:var(--muted);font-family:var(--font-mono);margin-top:.4em;letter-spacing:.02em}
+.hero-p{font-size:1rem;color:var(--muted);max-width:430px;line-height:1.8;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-green{background:var(--green);color:#000;padding:.75rem 1.75rem;border-radius:6px;font-family:var(--font-mono);font-size:.82rem;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s}
+.btn-green:hover{box-shadow:0 0 30px rgba(0,230,118,.35);transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--border);color:var(--muted);padding:.75rem 1.75rem;border-radius:6px;font-family:var(--font-mono);font-size:.82rem;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s}
+.btn-ghost:hover{border-color:var(--green);color:var(--green)}
+
+/* HERO STATS */
+.hero-stats{display:flex;gap:2rem}
+.hs{border-left:2px solid var(--green);padding-left:.85rem}
+.hs-n{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--white);line-height:1}
+.hs-l{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-top:.2rem;letter-spacing:.04em}
+
+/* HERO RIGHT — terminal card */
+.terminal{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;font-family:var(--font-mono)}
+.term-bar{background:var(--bg3);padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.term-dot{width:11px;height:11px;border-radius:50%}
+.term-title{flex:1;text-align:center;font-size:.72rem;color:var(--muted)}
+.term-body{padding:1.25rem 1.4rem;font-size:.78rem;line-height:1.9}
+.tl{display:flex;gap:.75rem}
+.tl-p{color:var(--muted);user-select:none}
+.tl-ok{color:var(--green)}
+.tl-fail{color:var(--red)}
+.tl-info{color:var(--blue)}
+.tl-warn{color:var(--amber)}
+.tl-dim{color:var(--muted)}
+.term-cursor{display:inline-block;width:8px;height:14px;background:var(--green);vertical-align:middle;animation:blink .8s step-end infinite;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* COVERAGE METERS */
+.cov-row{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem}
+.cov-item{}
+.cov-label-row{display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:.3rem}
+.cov-name{color:var(--muted)}
+.cov-pct{color:var(--green);font-weight:500}
+.cov-bar-bg{height:4px;background:var(--bg4);border-radius:999px;overflow:hidden}
+.cov-bar{height:4px;border-radius:999px;background:linear-gradient(90deg,var(--green),rgba(0,230,118,.5));width:0;transition:width 1.2s ease}
+
+/* SECTIONS */
+.section{padding:6rem 3rem;position:relative;z-index:2;max-width:1300px;margin:0 auto}
+.full-section{padding:6rem 3rem;position:relative;z-index:2}
+.full-section .container{max-width:1300px;margin:0 auto}
+.sec-pre{font-family:var(--font-mono);font-size:.72rem;color:var(--green);margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem}
+.sec-pre::before{content:'';width:16px;height:1px;background:var(--green)}
+.sec-h{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1.1;margin-bottom:3rem}
+.sec-h .hi{color:var(--green)}
+
+/* ALT BG */
+.alt-bg{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* SKILLS — test suite style */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.sk{background:var(--bg);padding:1.5rem;transition:background .25s;position:relative;overflow:hidden}
+.sk::after{content:'';position:absolute;inset:0;background:var(--green-glow);opacity:0;transition:opacity .25s}
+.sk:hover{background:var(--bg2)}
+.sk:hover::after{opacity:1}
+.sk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem}
+.sk-icon{font-family:var(--font-mono);font-size:.72rem;color:var(--green);background:var(--green-dim);padding:.2rem .6rem;border-radius:4px}
+.sk-pass{font-family:var(--font-mono);font-size:.65rem;color:var(--green)}
+.sk h3{font-family:var(--font-display);font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:.6rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.sk-tag{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:.18rem .55rem;border-radius:4px}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:1rem}
+.exp{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .25s}
+.exp:hover{border-color:rgba(0,230,118,.3)}
+.exp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1.5rem 1.75rem;cursor:pointer;user-select:none}
+.exp-head-l{}
+.exp-num{font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-bottom:.3rem}
+.exp-co{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.2rem}
+.exp-title{font-family:var(--font-mono);font-size:.75rem;color:var(--green)}
+.exp-head-r{text-align:right;flex-shrink:0}
+.exp-date{font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+.exp-badge{display:inline-block;font-family:var(--font-mono);font-size:.6rem;font-weight:500;padding:.2rem .65rem;border-radius:999px;margin-top:.4rem;letter-spacing:.04em}
+.eb-g{background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2)}
+.eb-a{background:rgba(255,183,66,.1);color:var(--amber);border:1px solid rgba(255,183,66,.2)}
+.eb-b{background:rgba(88,166,255,.1);color:var(--blue);border:1px solid rgba(88,166,255,.2)}
+.exp-body{padding:0 1.75rem 1.5rem;border-top:1px solid var(--border)}
+.exp-ul{list-style:none;padding:0;margin-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+.exp-ul li{font-size:.86rem;color:rgba(230,237,243,.65);line-height:1.7;padding-left:1.2rem;position:relative}
+.exp-ul li::before{content:'>';position:absolute;left:0;color:var(--green);font-family:var(--font-mono);font-size:.75rem;top:.05em}
+.exp-ul li strong{color:var(--white);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.9rem}
+.chip{font-family:var(--font-mono);font-size:.65rem;background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:.2rem .65rem;border-radius:4px}
+.chip.g{border-color:rgba(0,230,118,.25);color:var(--green);background:rgba(0,230,118,.05)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.25rem}
+.pj{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:all .25s;position:relative}
+.pj::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),rgba(0,230,118,0));opacity:0;transition:opacity .25s}
+.pj:hover{border-color:rgba(0,230,118,.3);transform:translateY(-3px)}
+.pj:hover::before{opacity:1}
+.pj-top{padding:1.4rem 1.5rem 0}
+.pj-type-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem}
+.pj-type{font-family:var(--font-mono);font-size:.65rem;color:var(--green);letter-spacing:.06em}
+.pj-pub{background:var(--amber);color:#000;font-family:var(--font-mono);font-size:.6rem;font-weight:700;padding:.18rem .55rem;border-radius:3px;letter-spacing:.04em}
+.pj h3{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:.45rem;line-height:1.25;letter-spacing:-.01em}
+.pj p{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:.9rem}
+.pj-body{padding:0 1.5rem;flex:1}
+.pj-metrics{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem}
+.pj-m{font-family:var(--font-mono);font-size:.65rem;color:var(--green);background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.18);padding:.2rem .6rem;border-radius:4px;font-weight:500}
+.pj-tech{display:flex;flex-wrap:wrap;gap:.3rem;padding:.85rem 1.5rem;border-top:1px solid var(--border);margin-top:auto}
+.pj-t{font-family:var(--font-mono);font-size:.63rem;color:var(--muted);background:var(--bg3);border:1px solid var(--border);padding:.18rem .55rem;border-radius:3px}
+.pj-foot{padding:.85rem 1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.75rem}
+.pj-link{font-family:var(--font-mono);font-size:.72rem;font-weight:500;color:var(--green);text-decoration:none;display:flex;align-items:center;gap:.35rem;transition:color .2s}
+.pj-link:hover{color:var(--white)}
+
+/* RESEARCH */
+.research-big{background:linear-gradient(135deg,rgba(255,183,66,.06),rgba(0,230,118,.04));border:1px solid rgba(255,183,66,.2);border-radius:14px;padding:2.75rem;display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:center;position:relative;overflow:hidden;margin-top:1.5rem}
+.research-big::after{content:'PUBLISHED';position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:var(--font-display);font-size:5rem;font-weight:700;color:rgba(255,183,66,.05);pointer-events:none;letter-spacing:-.04em}
+.rb-label{font-family:var(--font-mono);font-size:.68rem;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.4rem}
+.rb-label::before{content:'';width:14px;height:1px;background:var(--amber)}
+.research-big h3{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:.7rem;letter-spacing:-.02em}
+.research-big p{font-size:.85rem;color:var(--muted);line-height:1.75;max-width:480px}
+.rb-btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--amber);color:#000;font-family:var(--font-mono);font-size:.78rem;font-weight:700;padding:.6rem 1.25rem;border-radius:6px;text-decoration:none;margin-top:1.25rem;transition:all .2s}
+.rb-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,183,66,.3)}
+.rb-box{background:rgba(255,183,66,.06);border:1px solid rgba(255,183,66,.18);border-radius:10px;padding:1.25rem 1.75rem;text-align:center;min-width:155px}
+.rbb-l{font-family:var(--font-mono);font-size:.63rem;color:rgba(255,183,66,.45);margin-bottom:.25rem;letter-spacing:.06em}
+.rbb-v{font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--amber)}
+
+/* CERT */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem}
+.cert{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.2rem;transition:all .25s}
+.cert:hover{border-color:rgba(0,230,118,.3);transform:translateY(-2px)}
+.cert-org{font-family:var(--font-mono);font-size:.62rem;color:var(--green);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem}
+.cert-name{font-family:var(--font-display);font-size:.88rem;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:.3rem}
+.cert-date{font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+.cs{display:inline-flex;align-items:center;gap:.3rem;font-family:var(--font-mono);font-size:.6rem;font-weight:600;padding:.18rem .55rem;border-radius:3px;margin-top:.45rem;letter-spacing:.04em}
+.cs-ok{background:rgba(0,230,118,.1);color:var(--green);border:1px solid rgba(0,230,118,.2)}
+.cs-pl{background:rgba(255,183,66,.08);color:var(--amber);border:1px solid rgba(255,183,66,.18)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.c-list{display:flex;flex-direction:column;gap:.75rem}
+.c-item{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem;display:flex;align-items:center;gap:.9rem;text-decoration:none;transition:all .25s}
+.c-item:hover{border-color:rgba(0,230,118,.3);transform:translateX(5px)}
+.c-icon{font-family:var(--font-mono);font-size:.7rem;color:var(--green);background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.18);width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600}
+.c-lbl{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.1rem}
+.c-val{font-size:.86rem;font-weight:500;color:var(--white)}
+.avail-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.avail-head{background:var(--bg3);padding:1rem 1.5rem;border-bottom:1px solid var(--border);font-family:var(--font-mono);font-size:.78rem;color:var(--white);display:flex;align-items:center;gap:.5rem}
+.avail-head-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:blink .8s step-end infinite}
+.avail-body{padding:.5rem}
+.a-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.82rem;padding:.7rem 1rem;border-radius:6px;transition:background .2s}
+.a-row:hover{background:var(--bg3)}
+.a-k{font-family:var(--font-mono);font-size:.7rem;color:var(--muted)}
+.a-v{font-weight:500;color:var(--white);text-align:right;max-width:58%;font-size:.82rem}
+.a-live{color:var(--green);display:flex;align-items:center;gap:.4rem}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:1.75rem 3rem;position:relative;z-index:2}
+.footer-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:var(--font-mono);font-size:.82rem;color:var(--muted)}
+.footer-logo span{color:var(--green)}
+.footer-r{font-family:var(--font-mono);font-size:.7rem;color:rgba(125,133,144,.4)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.18s}.rv.d3{transition-delay:.26s}.rv.d4{transition-delay:.34s}
+
+/* FLOATING GLOW */
+.glow-blob{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.gb1{width:500px;height:500px;background:rgba(0,230,118,.05);top:-100px;left:-100px}
+.gb2{width:400px;height:400px;background:rgba(88,166,255,.04);bottom:0;right:-80px}
+.gb3{width:300px;height:300px;background:rgba(255,183,66,.04);top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* GRID */
+.grid-pat{position:fixed;inset:0;background-image:linear-gradient(rgba(0,230,118,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,230,118,.025) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0}
+
+/* SCROLL INDICATOR */
+.scroll-ind{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.35rem;z-index:2;animation:bounce 2.5s ease-in-out infinite}
+.si-text{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.si-line{width:1px;height:35px;background:linear-gradient(180deg,transparent,var(--green),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(5px)}}
+
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  nav .nav-ul{display:none}
+  .hero-wrap{grid-template-columns:1fr;padding:6rem 1.5rem 3rem}
+  .hero-right{display:none}
+  .section,.full-section{padding:4rem 1.5rem}
+  .contact-grid{grid-template-columns:1fr}
+  .research-big{grid-template-columns:1fr}
+  .rb-box{display:none}
+  footer{padding:1.25rem 1.5rem}
+  .footer-inner{flex-direction:column;gap:.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+<div class="glow-blob gb1"></div>
+<div class="glow-blob gb2"></div>
+<div class="glow-blob gb3"></div>
+<div class="grid-pat"></div>
+
+<nav id="nav">
+  <a href="#" class="logo"><span class="logo-bracket">[</span>aditya.singh<span class="logo-bracket">]</span></a>
+  <ul class="nav-ul">
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <a href="mailto:adityasingh0680@gmail.com" class="nav-btn">$ hire --me</a>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative">
+  <div class="hero-wrap">
+    <div>
+      <div class="hero-pre"><span class="hero-pre-line"></span>// QA Automation Engineer &amp; SDET</div>
+      <h1>
+        <span class="t1">Building tests</span>
+        <span class="t2">that never fail.</span>
+        <span class="t3">selenium · playwright · cypress · api testing · ci/cd</span>
+      </h1>
+      <p class="hero-p">2.5+ years crafting automation frameworks that catch defects before they reach users — at scale, on every commit, across React web and Flutter mobile.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-green">&#9741; get_in_touch()</a>
+        <a href="#projects" class="btn-ghost">&#128196; view_projects()</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><div class="hs-n" id="sn1">0+</div><div class="hs-l">YEARS_EXP</div></div>
+        <div class="hs"><div class="hs-n" id="sn2">0+</div><div class="hs-l">TEST_CASES</div></div>
+        <div class="hs"><div class="hs-n" id="sn3">0%</div><div class="hs-l">DEFECT_CLOSURE</div></div>
+        <div class="hs"><div class="hs-n" id="sn4">0%</div><div class="hs-l">REGRESSION_CUT</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="terminal">
+        <div class="term-bar">
+          <div class="term-dot" style="background:#ff5f56"></div>
+          <div class="term-dot" style="background:#ffbd2e"></div>
+          <div class="term-dot" style="background:#27c93f"></div>
+          <div class="term-title">test_suite_runner.sh</div>
+        </div>
+        <div class="term-body">
+          <div class="tl"><span class="tl-p">$</span><span class="tl-info">mvn test -Dsuite=regression</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-dim">Running TestNG Suite...</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-dim">----------------------------------------</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">✓ LoginFlow_ValidCredentials</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">✓ OTP_VerificationTest</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">✓ TokenRefresh_SessionHandling</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">✓ API_JWTAuth_Validation</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">✓ SQL_Backend_CRUDValidation</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">✓ CrossBrowser_ChromeFirefox</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-dim">----------------------------------------</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">Tests run: 150, Failures: 0, Errors: 0</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">Coverage: 95.4% &nbsp;|&nbsp; Time: 4m 12s</span></div>
+          <div class="tl"><span class="tl-p">&nbsp;</span><span class="tl-ok">BUILD SUCCESS ✓</span></div>
+          <div class="tl"><span class="tl-p">$</span><span class="term-cursor"></span></div>
+        </div>
+        <div style="padding:0 1.4rem 1.25rem">
+          <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-bottom:.5rem">// coverage by module</div>
+          <div class="cov-row" id="cov-rows">
+            <div class="cov-item"><div class="cov-label-row"><span class="cov-name">Login &amp; Auth</span><span class="cov-pct">98%</span></div><div class="cov-bar-bg"><div class="cov-bar" data-w="98"></div></div></div>
+            <div class="cov-item"><div class="cov-label-row"><span class="cov-name">API Endpoints</span><span class="cov-pct">95%</span></div><div class="cov-bar-bg"><div class="cov-bar" data-w="95"></div></div></div>
+            <div class="cov-item"><div class="cov-label-row"><span class="cov-name">UI Regression</span><span class="cov-pct">92%</span></div><div class="cov-bar-bg"><div class="cov-bar" data-w="92"></div></div></div>
+            <div class="cov-item"><div class="cov-label-row"><span class="cov-name">Database Validation</span><span class="cov-pct">88%</span></div><div class="cov-bar-bg"><div class="cov-bar" data-w="88"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind"><div class="si-line"></div><div class="si-text">scroll</div></div>
+</div>
+
+<!-- PUB STRIP -->
+<div style="background:rgba(255,183,66,.06);border-top:1px solid rgba(255,183,66,.15);border-bottom:1px solid rgba(255,183,66,.15);padding:.6rem 3rem;position:relative;z-index:2">
+  <div style="max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:.75rem;font-family:var(--font-mono);font-size:.75rem;color:rgba(255,183,66,.75)">
+    <span style="background:var(--amber);color:#000;font-size:.62rem;font-weight:800;padding:.2rem .6rem;border-radius:3px;letter-spacing:.05em;flex-shrink:0">PUBLISHED</span>
+    Smart Car Parking System using OpenCV &mdash; Taylor &amp; Francis International Journal &nbsp;&middot;&nbsp; Peer-reviewed research
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="sec-pre rv">technical.skills</div>
+  <div class="sec-h rv">Tools of the <span class="hi">craft</span></div>
+  <div class="skills-grid">
+    <div class="sk rv d1">
+      <div class="sk-head"><span class="sk-icon">automation</span><span class="sk-pass">● PASS</span></div>
+      <h3>Test Automation</h3>
+      <div class="sk-tags"><span class="sk-tag">Selenium WebDriver (Java)</span><span class="sk-tag">Playwright</span><span class="sk-tag">Cypress</span><span class="sk-tag">Page Object Model</span><span class="sk-tag">Data-Driven Testing</span><span class="sk-tag">Cross-Browser</span></div>
+    </div>
+    <div class="sk rv d2">
+      <div class="sk-head"><span class="sk-icon">frameworks</span><span class="sk-pass">● PASS</span></div>
+      <h3>Frameworks &amp; Methods</h3>
+      <div class="sk-tags"><span class="sk-tag">TestNG</span><span class="sk-tag">JUnit</span><span class="sk-tag">Cucumber BDD</span><span class="sk-tag">Gherkin</span><span class="sk-tag">Regression</span><span class="sk-tag">Shift-Left Testing</span></div>
+    </div>
+    <div class="sk rv d3">
+      <div class="sk-head"><span class="sk-icon">api.testing</span><span class="sk-pass">● PASS</span></div>
+      <h3>API Testing</h3>
+      <div class="sk-tags"><span class="sk-tag">Postman</span><span class="sk-tag">REST Assured</span><span class="sk-tag">JWT Auth</span><span class="sk-tag">OAuth 2.0</span><span class="sk-tag">JSON / XML</span><span class="sk-tag">Contract Testing</span></div>
+    </div>
+    <div class="sk rv d1">
+      <div class="sk-head"><span class="sk-icon">ci_cd</span><span class="sk-pass">● PASS</span></div>
+      <h3>CI/CD &amp; DevOps</h3>
+      <div class="sk-tags"><span class="sk-tag">Jenkins</span><span class="sk-tag">GitHub Actions</span><span class="sk-tag">Git</span><span class="sk-tag">JIRA</span><span class="sk-tag">Root-Cause Analysis</span><span class="sk-tag">Agile / Scrum</span></div>
+    </div>
+    <div class="sk rv d2">
+      <div class="sk-head"><span class="sk-icon">database</span><span class="sk-pass">● PASS</span></div>
+      <h3>Database &amp; Languages</h3>
+      <div class="sk-tags"><span class="sk-tag">SQL (CRUD, Joins)</span><span class="sk-tag">Backend Validation</span><span class="sk-tag">Java</span><span class="sk-tag">Golang</span><span class="sk-tag">JavaScript</span><span class="sk-tag">Python</span></div>
+    </div>
+    <div class="sk rv d3">
+      <div class="sk-head"><span class="sk-icon">security</span><span class="sk-pass">● PASS</span></div>
+      <h3>Security Testing</h3>
+      <div class="sk-tags"><span class="sk-tag">OWASP Top 10</span><span class="sk-tag">VAPT</span><span class="sk-tag">Pen Testing</span><span class="sk-tag">Auth/Session</span><span class="sk-tag">SQL Injection</span><span class="sk-tag">Vuln. Assessment</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="full-section alt-bg" id="experience">
+  <div class="container">
+    <div class="sec-pre rv">work.history</div>
+    <div class="sec-h rv">Where I've made an <span class="hi">impact</span></div>
+    <div class="exp-list">
+
+      <div class="exp rv">
+        <div class="exp-head">
+          <div>
+            <div class="exp-num">// 01</div>
+            <div class="exp-co">Aayan India</div>
+            <div class="exp-title">Automation Test Engineer</div>
+          </div>
+          <div class="exp-head-r">
+            <div class="exp-date">Jan 2025 &ndash; Present &nbsp;|&nbsp; Lucknow</div>
+            <span class="exp-badge eb-g">● CURRENT</span>
+          </div>
+        </div>
+        <div class="exp-body">
+          <ul class="exp-ul">
+            <li>Architected <strong>Selenium WebDriver + POM</strong> and Cypress automation suites &mdash; cutting manual regression by <strong>~40%</strong> and sprint release cycles by 1 full day.</li>
+            <li>Delivered <strong>150+ test cases</strong> for Login, OTP, Token Refresh, Password Reset &mdash; achieving <strong>95%+ coverage</strong> on React web and Flutter mobile.</li>
+            <li>Validated <strong>50+ REST API endpoints</strong> via Postman &amp; REST Assured (JWT/OAuth 2.0, negative flows) &mdash; reducing API production incidents by <strong>~30%</strong>.</li>
+            <li>Applied SQL backend validation verifying CRUD and API-to-DB field mapping &mdash; blocking <strong>3 critical data defects</strong> before production.</li>
+            <li>Maintained <strong>100% defect closure rate</strong> managing 80+ JIRA bugs across 10+ consecutive Agile sprints.</li>
+            <li>Integrated test suites into <strong>CI/CD pipelines</strong> via Jenkins &amp; GitHub Actions for regression on every commit.</li>
+          </ul>
+          <div class="chips">
+            <span class="chip g">40% regression reduction</span>
+            <span class="chip g">95%+ test coverage</span>
+            <span class="chip g">100% defect closure</span>
+            <span class="chip g">30% fewer API incidents</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp rv">
+        <div class="exp-head">
+          <div>
+            <div class="exp-num">// 02</div>
+            <div class="exp-co">NPCI &mdash; National Payments Corporation of India</div>
+            <div class="exp-title">Cybersecurity Intern &mdash; Enterprise Financial Infrastructure</div>
+          </div>
+          <div class="exp-head-r">
+            <div class="exp-date">Apr 2024 &ndash; Aug 2024</div>
+            <span class="exp-badge eb-a">INTERNSHIP</span>
+          </div>
+        </div>
+        <div class="exp-body">
+          <ul class="exp-ul">
+            <li>Performed <strong>VAPT and penetration testing</strong> on web/mobile applications for critical national financial infrastructure.</li>
+            <li>Executed <strong>OWASP Top 10</strong> assessments &mdash; SQL injection, XSS, authentication bypass, and session handling.</li>
+            <li>Conducted malware &amp; ransomware analysis; developed countermeasures that strengthened enterprise defences.</li>
+            <li>Implemented security infrastructure code collaborating with enterprise cybersecurity teams at Tier-1 organisation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp rv">
+        <div class="exp-head">
+          <div>
+            <div class="exp-num">// 03</div>
+            <div class="exp-co">Digi195 &mdash; Grow Digi India Ltd.</div>
+            <div class="exp-title">QA Engineer &amp; Backend Developer</div>
+          </div>
+          <div class="exp-head-r">
+            <div class="exp-date">Dec 2022 &ndash; Dec 2024 &nbsp;|&nbsp; Remote</div>
+            <span class="exp-badge eb-b">PREVIOUS</span>
+          </div>
+        </div>
+        <div class="exp-body">
+          <ul class="exp-ul">
+            <li>Authored and validated <strong>30+ RESTful API contracts</strong> for JumboChain (production blockchain supply-chain) &mdash; schemas, HTTP codes, error handling, negative flows.</li>
+            <li>Applied root-cause analysis on API failures across <strong>Golang + PostgreSQL</strong> services, building SDET-applicable backend debugging skills.</li>
+            <li>Embedded <strong>shift-left testing practices</strong> &mdash; validating API behaviour at development stage to reduce downstream defects.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="sec-pre rv">featured.work</div>
+  <div class="sec-h rv">Projects I'm <span class="hi">proud of</span></div>
+  <div class="proj-grid">
+    <div class="pj rv d1">
+      <div class="pj-top">
+        <div class="pj-type-row"><div class="pj-type">// qa.automation &gt; featured</div></div>
+        <h3>End-to-End QA Automation Framework</h3>
+        <p>Reusable POM framework with Selenium WebDriver (Java) &amp; Playwright &mdash; Jenkins CI/CD nightly regression across React web and Flutter mobile.</p>
+      </div>
+      <div class="pj-body"><div class="pj-metrics"><span class="pj-m">80%+ coverage</span><span class="pj-m">50% faster authoring</span><span class="pj-m">3+ hrs saved/release</span></div></div>
+      <div class="pj-tech"><span class="pj-t">Selenium</span><span class="pj-t">Playwright</span><span class="pj-t">Java</span><span class="pj-t">TestNG</span><span class="pj-t">Jenkins</span><span class="pj-t">GitHub Actions</span></div>
+      <div class="pj-foot"><a href="https://github.com/YOUR_USERNAME" class="pj-link">&#128279; github.com/YOUR_USERNAME &rarr;</a></div>
+    </div>
+    <div class="pj rv d2">
+      <div class="pj-top">
+        <div class="pj-type-row"><div class="pj-type">// api.testing &gt; featured</div></div>
+        <h3>REST API Validation Suite &mdash; JumboChain</h3>
+        <p>API contract testing for production blockchain supply-chain &mdash; 30+ endpoints, JWT/OAuth 2.0 validation, schema checks, full negative flow coverage.</p>
+      </div>
+      <div class="pj-body"><div class="pj-metrics"><span class="pj-m">30+ contracts</span><span class="pj-m">JWT &amp; OAuth 2.0</span><span class="pj-m">Full error coverage</span></div></div>
+      <div class="pj-tech"><span class="pj-t">Postman</span><span class="pj-t">REST Assured</span><span class="pj-t">Golang</span><span class="pj-t">PostgreSQL</span><span class="pj-t">JSON Schema</span></div>
+      <div class="pj-foot"><a href="https://github.com/YOUR_USERNAME" class="pj-link">&#128279; github.com/YOUR_USERNAME &rarr;</a></div>
+    </div>
+    <div class="pj rv d3">
+      <div class="pj-top">
+        <div class="pj-type-row"><div class="pj-type">// research</div><span class="pj-pub">PUBLISHED</span></div>
+        <h3>Smart Car Parking System using OpenCV</h3>
+        <p>Real-time image-processing with Python &amp; OpenCV for automated slot detection &mdash; peer-reviewed and published in Taylor &amp; Francis international journal.</p>
+      </div>
+      <div class="pj-body"><div class="pj-metrics"><span class="pj-m">95%+ accuracy</span><span class="pj-m">Real-time</span></div></div>
+      <div class="pj-tech"><span class="pj-t">Python</span><span class="pj-t">OpenCV</span><span class="pj-t">Computer Vision</span><span class="pj-t">Image Processing</span></div>
+      <div class="pj-foot"><span style="font-family:var(--font-mono);font-size:.7rem;color:var(--amber);font-weight:700">&#128196; Taylor &amp; Francis International Journal</span></div>
+    </div>
+  </div>
+  <div class="research-big rv">
+    <div>
+      <div class="rb-label">Research Publication</div>
+      <h3>Smart Car Parking System using OpenCV</h3>
+      <p>Peer-reviewed research published in Taylor &amp; Francis international journal. Applied Python and OpenCV for real-time contour detection and automated parking slot identification &mdash; achieving 95%+ accuracy.</p>
+      <a href="#" class="rb-btn">&#128196; View Publication &rarr;</a>
+    </div>
+    <div class="rb-box">
+      <div class="rbb-l">Publisher</div>
+      <div class="rbb-v">Taylor &amp; Francis</div>
+      <div style="font-family:var(--font-mono);font-size:.6rem;color:rgba(255,183,66,.4);margin-top:.5rem">International Journal</div>
+      <div style="font-family:var(--font-mono);font-size:.6rem;color:rgba(255,183,66,.4);margin-top:.3rem">Peer Reviewed</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<div class="full-section alt-bg">
+  <div class="container">
+    <div class="sec-pre rv">credentials</div>
+    <div class="sec-h rv">Certifications &amp; <span class="hi">education</span></div>
+    <div class="cert-grid">
+      <div class="cert rv d1"><div class="cert-org">IIIT Bangalore</div><div class="cert-name">Advanced Executive Program in Cybersecurity</div><div class="cert-date">March 2024 &ndash; October 2024</div><span class="cs cs-ok">&#10003; Completed</span></div>
+      <div class="cert rv d2"><div class="cert-org">Amazon Web Services</div><div class="cert-name">AWS Cloud Practitioner Essentials</div><div class="cert-date">2024</div><span class="cs cs-ok">&#10003; Certified</span></div>
+      <div class="cert rv d3"><div class="cert-org">KIET Group of Institutions</div><div class="cert-name">Master of Computer Applications (MCA)</div><div class="cert-date">July 2019 &ndash; August 2021</div><span class="cs cs-ok">&#10003; Graduated</span></div>
+      <div class="cert rv d4"><div class="cert-org">Dr. Bhimrao Ambedkar University</div><div class="cert-name">Bachelor of Computer Applications (BCA)</div><div class="cert-date">2016 &ndash; 2019</div><span class="cs cs-ok">&#10003; Graduated</span></div>
+      <div class="cert rv d1" style="opacity:.45;border-style:dashed"><div class="cert-org">ISTQB</div><div class="cert-name">Foundation Level Certified Tester</div><div class="cert-date">Planned</div><span class="cs cs-pl">~ Planned</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="sec-pre rv">contact.init()</div>
+  <div class="sec-h rv">Let's build <span class="hi">quality</span> together</div>
+  <div class="contact-grid">
+    <div class="c-list">
+      <a href="mailto:adityasingh0680@gmail.com" class="c-item rv"><div class="c-icon">&#9993;</div><div><div class="c-lbl">email</div><div class="c-val">adityasingh0680@gmail.com</div></div></a>
+      <a href="tel:+918218468861" class="c-item rv"><div class="c-icon">&#9742;</div><div><div class="c-lbl">phone</div><div class="c-val">+91-82184-68861</div></div></a>
+      <a href="https://linkedin.com/in/adityasingh-qa" class="c-item rv"><div class="c-icon">in</div><div><div class="c-lbl">linkedin</div><div class="c-val">linkedin.com/in/adityasingh-qa</div></div></a>
+      <a href="https://github.com/YOUR_USERNAME" class="c-item rv"><div class="c-icon">gh</div><div><div class="c-lbl">github</div><div class="c-val">github.com/YOUR_USERNAME</div></div></a>
+    </div>
+    <div class="avail-card rv">
+      <div class="avail-head"><span class="avail-head-dot"></span> availability.json</div>
+      <div class="avail-body">
+        <div class="a-row"><span class="a-k">status</span><span class="a-v a-live"><span class="avail-head-dot"></span>"actively_looking"</span></div>
+        <div class="a-row"><span class="a-k">notice_period</span><span class="a-v">"immediate to 30 days"</span></div>
+        <div class="a-row"><span class="a-k">target_role</span><span class="a-v">"QA Engineer / SDET"</span></div>
+        <div class="a-row"><span class="a-k">work_type</span><span class="a-v">"full-time / remote / hybrid"</span></div>
+        <div class="a-row"><span class="a-k">relocation</span><span class="a-v">"Bangalore, Hyderabad, Pune, Mumbai, Noida"</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo"><span>[</span>aditya.singh<span>]</span></div>
+    <div class="footer-r">// QA Automation Engineer &amp; SDET &mdash; adityasingh0680@gmail.com</div>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.sk,.exp,.pj,.cert').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='48px';ring.style.height='48px';ring.style.borderColor='rgba(0,230,118,.6)'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';ring.style.width='30px';ring.style.height='30px';ring.style.borderColor='rgba(0,230,118,.4)'});
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('s',scrollY>60));
+
+// Reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');obs.unobserve(x.target)}})},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+// Coverage bars
+const covObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      x.target.querySelectorAll('.cov-bar').forEach((b,i)=>{
+        setTimeout(()=>{b.style.width=b.dataset.w+'%'},i*120+300);
+      });
+      covObs.disconnect();
+    }
+  });
+},{threshold:.3});
+const tr=document.querySelector('.terminal');
+if(tr)covObs.observe(tr);
+
+// Stats counter
+function count(el,end,sfx,dec=0){
+  let v=0,dur=1800,steps=60,inc=end/steps;
+  const t=setInterval(()=>{
+    v+=inc;if(v>=end){v=end;clearInterval(t)}
+    el.textContent=(dec?v.toFixed(dec):Math.floor(v))+sfx;
+  },dur/steps);
+}
+const statsObs=new IntersectionObserver(e=>{
+  e.forEach(x=>{
+    if(x.isIntersecting){
+      count(document.getElementById('sn1'),2.5,'+ yrs',1);
+      count(document.getElementById('sn2'),150,'+ cases');
+      count(document.getElementById('sn3'),100,'%');
+      count(document.getElementById('sn4'),40,'%');
+      statsObs.disconnect();
+    }
+  });
+},{threshold:.3});
+const hs=document.querySelector('.hero-stats');
+if(hs)statsObs.observe(hs);
+</script>
+</body>
+</html>
